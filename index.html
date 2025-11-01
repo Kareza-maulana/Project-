@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organisasi PIKIR - Selamat Datang</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- 3. CSS Variables (Variabel Desain) --- */
+        :root {
+            --font-heading: "Black Han Sans", sans-serif;
+            --font-body: "Poppins", sans-serif;
+            --color-primary-yellow: #e3a600; 
+            --color-bg-light: #fffbe9;     
+            --color-bg-dark: #ffeec4;      
+            --color-text: #000000;
+            --color-card-bg: #e9e9e9; /* Warna abu-abu dari screenshot */
+        }
+
+        /* --- 4. Reset & Pengaturan Dasar Body --- */
+        * {
+            box-sizing: border-box; 
+        }
+
+        html {
+            scroll-behavior: smooth; 
+        }
+
+        body {
+            margin: 0;
+            font-family: var(--font-body);
+            background-color: var(--color-bg-light); 
+            color: var(--color-text);
+        }
+
+        /* --- 5. Styling Header (Navbar) --- */
+        .site-header {
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            position: absolute;
+            width: 100%;
+            top: 0;
+            left: 0;
+            padding: 1rem 3rem; 
+            z-index: 10; 
+        }
+
+        .logo img {
+            height: 80px; 
+            width: auto;
+        }
+
+        .main-nav ul {
+            list-style: none; 
+            display: flex; 
+            margin: 0;
+            padding: 0;
+        }
+
+        .main-nav li {
+            margin-left: 2.5rem; 
+        }
+
+        .main-nav a {
+            text-decoration: none;
+            color: var(--color-text);
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: color 0.3s ease;
+        }
+
+        .main-nav a:hover {
+            color: #555; 
+        }
+
+        /* --- 6. Styling Hero Section --- */
+        .hero-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr; 
+            align-items: center; 
+            min-height: 100vh; 
+            padding: 0 3rem; 
+            padding-top: 170px; 
+            background: linear-gradient(135deg, var(--color-bg-light) 0%, var(--color-bg-dark) 100%);
+            overflow: hidden; 
+        }
+
+        .hero-content h1 {
+            font-family: var(--font-heading);
+            font-size: 4rem; 
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            max-width: 600px; 
+            margin-bottom: 2rem;
+            font-weight: 400; 
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.3rem; 
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--color-primary-yellow);
+            color: white; 
+            padding: 1rem 2.5rem;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px); 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .hero-image img {
+            max-width: 100%; 
+            height: auto;
+            transform: scale(1.4);
+        }
+
+        /* --- 8. Styling "About" Section --- */
+        .about-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 2rem; 
+            padding: 8rem 4rem; 
+            background: linear-gradient(225deg, var(--color-bg-light) 0%, var(--color-bg-dark) 100%);
+        }
+
+        .about-image {
+            text-align: center; 
+        }
+
+        .about-image img {
+            max-width: 80%; 
+            height: auto;
+            transform: scale(1.2);
+        }
+
+        .about-content h2 {
+            font-family: var(--font-heading);
+            font-size: 3rem; 
+            line-height: 1.3;
+            margin-top: 0; 
+            margin-bottom: 1.5rem;
+        }
+
+        .about-content p {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            font-weight: 600; 
+            max-width: 600px;
+        }
+
+
+        /* --- 9. Styling "Divisions" Section --- */
+        .divisions-section {
+            padding: 5rem 3rem;
+            background: linear-gradient(135deg, var(--color-bg-light) 0%, var(--color-bg-dark) 100%);
+            text-align: center; 
+        }
+
+        .divisions-section h2 {
+            font-family: var(--font-heading);
+            font-size: 3rem;
+            margin-top: 0;
+            margin-bottom: 3rem; 
+        }
+
+        .division-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); 
+            gap: 2rem; 
+            max-width: 1200px; 
+            margin: 0 auto; 
+        }
+
+        .division-card {
+            background-color: var(--color-card-bg);
+            border-radius: 10px; 
+            padding: 1.5rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .division-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+        }
+
+        .division-card img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 5px; 
+        }
+
+        /* --- 10. Styling "Event" Section --- */
+        .event-section {
+            padding: 5rem 3rem;
+            background: linear-gradient(225deg, var(--color-bg-light) 0%, var(--color-bg-dark) 100%);
+            text-align: center; 
+        }
+
+        .event-section h2 {
+            font-family: var(--font-heading);
+            font-size: 3rem;
+            margin-top: 0;
+            margin-bottom: 3rem; 
+        }
+
+        .event-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr); 
+            gap: 2rem; 
+            max-width: 900px; 
+            margin: 0 auto; 
+        }
+
+        .event-card {
+            background-color: var(--color-card-bg);
+            border-radius: 10px; 
+            padding: 1.5rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            min-height: 300px; 
+        }
+
+        .event-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+        }
+        
+        /* =====================================
+        ==   ↓↓↓   KODE BARU   ↓↓↓   ==
+        =====================================
+        */
+
+        /* --- 11. Styling "Q&A" Section --- */
+        .qa-section {
+            padding: 5rem 3rem;
+            /* Latar belakang konsisten */
+            background: linear-gradient(135deg, var(--color-bg-light) 0%, var(--color-bg-dark) 100%);
+            text-align: center; 
+        }
+
+        .qa-section h2 {
+            font-family: var(--font-heading);
+            font-size: 3rem;
+            margin-top: 0;
+            margin-bottom: 3rem; 
+        }
+
+        .faq-list {
+            max-width: 900px; /* Samakan dengan lebar grid event */
+            margin: 0 auto;
+            text-align: left; /* Atur teks pertanyaan agar rata kiri */
+        }
+
+        .faq-item {
+            background-color: var(--color-card-bg);
+            border-radius: 10px;
+            margin-bottom: 1rem; /* Jarak antar pertanyaan */
+            border: 2px solid var(--color-card-bg); /* Trik agar tidak "lompat" saat dibuka */
+        }
+        
+        .faq-item[open] {
+            border-color: #ddd; /* Beri border saat terbuka */
+        }
+
+        .faq-item summary {
+            display: flex;
+            justify-content: space-between; /* Teks di kiri, panah di kanan */
+            align-items: center;
+            padding: 1.5rem;
+            font-family: var(--font-body);
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--color-text);
+            cursor: pointer;
+            list-style: none; /* Sembunyikan panah default */
+        }
+
+        .faq-item summary::-webkit-details-marker {
+            display: none; /* Sembunyikan panah default (Safari) */
+        }
+
+        .faq-item .arrow {
+            font-size: 1.5rem;
+            font-weight: 700;
+            transition: transform 0.3s ease;
+        }
+
+        /* Putar panah saat item Q&A terbuka */
+        .faq-item[open] summary .arrow {
+            transform: rotate(90deg);
+        }
+        
+        /* Styling untuk jawaban (konten di dalam <details>) */
+        .faq-answer {
+            padding: 0 1.5rem 1.5rem 1.5rem; /* (atas) (samping) (bawah) */
+            font-weight: 400;
+            line-height: 1.6;
+        }
+
+        /* =====================================
+        ==   ↑↑↑   AKHIR KODE BARU   ↑↑↑   ==
+        =====================================
+        */
+
+
+        /* --- 7. ATURAN RESPONSIVE (Media Queries) --- */
+
+        /* Untuk Tablet (layar <= 992px) */
+        @media (max-width: 992px) {
+            .hero-section {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding-top: 150px; 
+            }
+
+            .hero-content {
+                order: 2; 
+            }
+
+            .hero-image {
+                order: 1; 
+            }
+
+            .hero-image img {
+                max-width: 60%; 
+            }
+
+            .hero-content p {
+                margin-left: auto;
+                margin-right: auto; 
+            }
+
+            .hero-buttons {
+                justify-content: center; 
+            }
+
+            .about-section {
+                grid-template-columns: 1fr; 
+                text-align: center;
+                padding: 3rem 1.5rem;
+            }
+
+            .about-image img {
+                max-width: 60%; 
+            }
+            
+            .about-content p {
+                margin-left: auto;
+                margin-right: auto; 
+            }
+
+            .division-grid {
+                grid-template-columns: repeat(2, 1fr); 
+            }
+            
+            .event-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            /* BARU: Q&A tidak perlu diubah di tablet */
+        }
+
+        /* Untuk Handphone (layar <= 768px) */
+        @media (max-width: 768px) {
+            
+            .site-header {
+                position: relative; 
+                flex-direction: column; 
+                padding: 1rem;
+            }
+
+            .logo {
+                margin-bottom: 1rem;
+            }
+
+            .main-nav ul {
+                flex-direction: column; 
+                align-items: center;
+            }
+
+            .main-nav li {
+                margin: 0.5rem 0; 
+            }
+
+            .hero-section {
+                padding: 2rem 1.5rem; 
+                padding-top: 2rem; 
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem; 
+            }
+
+            .hero-image img {
+                max-width: 80%; 
+            }
+
+            .hero-buttons {
+                flex-direction: column; 
+                align-items: center;
+            }
+
+            .btn {
+                width: 80%; 
+            }
+
+            .about-image img {
+                max-width: 80%; 
+            }
+            
+            .about-content h2 {
+                font-size: 2.2rem; 
+            }
+
+            .divisions-section {
+                padding: 3rem 1.5rem;
+            }
+
+            .divisions-section h2 {
+                font-size: 2.2rem;
+            }
+            
+            .division-grid {
+                grid-template-columns: 1fr;
+                max-width: 350px; 
+            }
+
+            .event-section {
+                padding: 3rem 1.5rem;
+            }
+
+            .event-section h2 {
+                font-size: 2.2rem;
+            }
+
+            .event-grid {
+                grid-template-columns: 1fr;
+                max-width: 350px;
+            }
+
+            /* --- BARU: Aturan responsive "Q&A" --- */
+            .qa-section {
+                padding: 3rem 1.5rem;
+            }
+            .qa-section h2 {
+                font-size: 2.2rem;
+            }
+            .faq-item summary {
+                padding: 1rem;
+                font-size: 1rem; /* Perkecil font pertanyaan */
+            }
+            .faq-answer {
+                padding: 0 1rem 1rem 1rem;
+            }
+            /* --- AKHIR BARU --- */
+        }
+    </style>
+</head>
+<body>
+
+    <header class="site-header">
+        
+        <div class="logo">
+            <a href="/">
+                <img src="PIKIR/logo.png" alt="Logo Organisasi PIKIR">
+            </a>
+        </div>
+
+        <nav class="main-nav">
+            <ul>
+                <li><a href="#">Beranda</a></li>
+                <li><a href="#tentang-kami">Tentang Kami</a></li> 
+                <li><a href="#">Program Kerja</a></li>
+                <li><a href="#divisi">Divisi</a></li>
+                <li><a href="#event">Event</a></li>
+                <li><a href="#qa">Q&A</a></li>
+            </ul>
+        </nav>
+
+    </header>
+
+    <main>
+        <section class="hero-section">
+            <div class="hero-content"><h1>Selamat datang<br>di Organisasi PIKIR</h1><p>Lorem ipsum dolor sit amet. Ad rerum quae et deserunt harum non minima quae. Non ratione dolorum ea ipsum vero quo fugit fuga non voluptate ullam et eaque quia et libero Quis sit rerum perspiciatis? Ad officiis inventore aut ullam ratione est molestiae iste ea eligendi quis. Quo minima similique qui fuga vero est laborum enim aut repudiandae cupiditate.</p><div class="hero-buttons"><a href="#" class="btn">Selengkapnya</a><a href="#" class="btn">Pelajari Lagi</a></div></div><div class="hero-image"><img src="PIKIR/maskot.png" alt="Maskot Organisasi PIKIR"></div>
+        </section>
+
+        <section class="about-section" id="tentang-kami">
+            <div class="about-image"><img src="PIKIR/maskot.png" alt="Maskot PIKIR sedang melambai"></div><div class="about-content"><h2>Kenalan Dulu yuk sama<br>Organisasi PIKIR</h2><p>Lorem ipsum dolor sit amet. Ad rerum quae et deserunt harum non minima quae. Non ratione dolorum ea ipsum vero quo fugit fuga non voluptate ullam et eaque quia et libero Quis sit rerum perspiciatis? Ad officiis inventore aut ullam ratione est molestiae iste ea eligendi quis. Quo minima similique qui fuga vero est laborum enim aut repudiandae cupiditate.</p></div>
+        </section>
+
+        <section class="divisions-section" id="divisi">
+            <h2>Di Organisasi PIKIR Punya Divisi Apa aja?</h2><div class="division-grid"><div class="division-card"><img src="PIKIR/maskot.png" alt="Gambar Divisi 1"></div><div class="division-card"><img src="PIKIR/maskot.png" alt="Gambar Divisi 2"></div><div class="division-card"><img src="PIKIR/maskot.png" alt="Gambar Divisi 3"></div><div class="division-card"><img src="PIKIR/maskot.png" alt="Gambar Divisi 4"></div><div class="division-card"><img src="PIKIR/maskot.png" alt="Gambar Divisi 5"></div><div class="division-card"><img src="PIKIR/maskot.png" alt="Gambar Divisi 6"></div></div>
+        </section>
+        
+        <section class="event-section" id="event">
+            <h2>PIKIR juga punya Event Menarik lho!</h2><div class="event-grid"><div class="event-card"></div><div class="event-card"></div></div>
+        </section>
+        
+        <section class="qa-section" id="qa">
+            <h2>Pertanyaan Seputar Organisasi PIKIR</h2>
+            
+            <div class="faq-list">
+                
+                <details class="faq-item">
+                    <summary>
+                        <span>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua?</span>
+                        <span class="arrow">&gt;</span>
+                    </summary>
+                    <div class="faq-answer">
+                        <p>Jawaban... Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>
+                        <span>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua?</span>
+                        <span class="arrow">&gt;</span>
+                    </summary>
+                    <div class="faq-answer">
+                        <p>Jawaban... Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>
+                        <span>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua?</span>
+                        <span class="arrow">&gt;</span>
+                    </summary>
+                    <div class="faq-answer">
+                        <p>Jawaban... Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>
+                        <span>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua?</span>
+                        <span class="arrow">&gt;</span>
+                    </summary>
+                    <div class="faq-answer">
+                        <p>Jawaban... Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>
+                        <span>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua?</span>
+                        <span class="arrow">&gt;</span>
+                    </summary>
+                    <div class="faq-answer">
+                        <p>Jawaban... Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+                    </div>
+                </details>
+                
+            </div>
+        </section>
+        </main>
+    
+    </body>
+</html>
